@@ -1,0 +1,28 @@
+{
+  "name": "a2-jeddit-anna-moughnie",
+  "version": "1.0.0",
+  "description": "In this Assignment, you will make a complete MPA web application with multiple routes and logins, in particular a simple social media aggregator, like Diggg (that reference is a joke; does anyone remember Diggg?).",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon --env-file=.env index.js --ignore *.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/comp2131-202610/a2-jeddit-anna-moughnie.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/comp2131-202610/a2-jeddit-anna-moughnie/issues"
+  },
+  "homepage": "https://github.com/comp2131-202610/a2-jeddit-anna-moughnie#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.2.2",
+    "cookie-session": "^2.1.1",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "nodemon": "^3.1.11"
+  }
+}

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of Subjeddits</title>
+</head>
+<body>
+    <form action="/" method="get"><button type="submit">Home</button></form>
+    <% if (!user) { %>
+        <p>You are not logged in</p>
+        <form action="/users/login" method="get"><button type="submit">Login</button></form>
+        <form action="/users/register" method="get"><button type="submit">Register</button></form>
+    <% } else { %>
+        <p>Logged in as <a href="users/profile/<%= user.id %>">"<%= user.username %>"</a></p>
+        <form action="/users/logout" method="post"><button type="submit">Logout</button></form>
+    <% } %>
+
+    <h1>List of Subjeddits</h1>
+    <ul>
+        <% subs.forEach(sub => { %>
+            <li><a href="/subs/show/<%= sub.name %>"><%= sub.name %></a></li>
+        <% });  %>
+    </ul>
+</body>
+</html>
