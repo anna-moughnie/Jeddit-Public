@@ -17,6 +17,12 @@
     <% } %>
 
     <h1>Welcome to <%= sub.name %></h1>
+    <% if (user) { %>
+    <form method="get" action="/articles/create">
+        <input type="hidden" name="subName" value="<%= sub.name %>">
+        <button type="submit">Create a New Article</button>
+    </form>
+    <% } %>
     <h2>Top Articles</h2>
     <ul>
         <% articles.forEach(a => { %>

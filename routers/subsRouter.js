@@ -1,5 +1,6 @@
 const router = require("express").Router();
 const db = require("../jeddit-fake-db-pass");
+const requireLogin = require("../middleware/requireLogin");
 
 router.get("/list", (req, res) => {
   const id = req.session.userID;
@@ -31,8 +32,14 @@ router.get("/show/:id", (req, res) => {
   });
 });
 
-router.get("/create", (req, res) => {});
+router.get("/create", requireLogin, (req, res) => {
+  res.render("createSub");
+});
 
-router.post("/create", (req, res) => {});
+router.post("/create", requireLogin, (req, res) => {
+  const user = db.users.get_byId(req.session.userID);
+  const newSub = db.subs.create({ name: req.body.subName, creator: user });
+  res.redirect(`show/${newSub.name}`);
+});
 
 module.exports = router;

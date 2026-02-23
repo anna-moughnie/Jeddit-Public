@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create a Subjeddit</title>
+  </head>
+  <body>
+      <% if (!user) { %>
+          <p>You are not logged in</p>
+      <% } else { %>
+    <form action="/" method="get"><button type="submit">Home</button></form>
+    <p>
+      Logged in as
+      <a href="users/profile/<%= user.id %>">"<%= user.username %>"</a>
+    </p>
+    <form action="/users/logout" method="post">
+      <button type="submit">Logout</button>
+    </form>
+    <h1>Create a New Article in <%= sub.name %></h1>
+    <form method="post" action="/articles/create">
+        <label for="title">Title</label>
+        <input type="text" name="title" id="title" />
+
+        <label for="link">Link</label>
+        <input type="text" name="link" id="link" />
+
+        <label for="title">Your Thoughts</label>
+        <textarea name="content" id="content"></textarea>
+
+        <input type="hidden" name="subName" value="<%= sub.name %>">
+
+        <button type="submit">Create Article!</button>
+        <a href="/subs/show/<%= sub.name %>">Never Mind</a>
+    </form>
+    <% } %>
+  </body>
+</html>

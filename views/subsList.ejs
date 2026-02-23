@@ -22,5 +22,10 @@
             <li><a href="/subs/show/<%= sub.name %>"><%= sub.name %></a></li>
         <% });  %>
     </ul>
+    <% if (user) { %>
+        <form action="/subs/create">
+            <button type="submit">Create a New Subjeddit</button>
+        </form>
+    <% } %>
 </body>
 </html>
