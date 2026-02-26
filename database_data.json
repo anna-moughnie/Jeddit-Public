@@ -2,112 +2,104 @@
   "subs": {
     "dogpics": {
       "name": "dogpics",
-      "creator_id": "5624"
+      "creator_id": "3407"
     },
     "catpics": {
       "name": "catpics",
-      "creator_id": "8384"
+      "creator_id": "3213"
     }
   },
   "articles": {
-    "1481": {
-      "id": "1481",
-      "sub_name": "dogpics",
-      "title": "goldie",
-      "creator_id": "5624",
-      "link": "https://i.redd.it/ts1jpcw2gvr01.jpg",
-      "text": "I stole this picture from reddit"
+    "1661": {
+      "id": "1661",
+      "sub_name": "catpics",
+      "title": "Prelude to a homicide",
+      "creator_id": "3213",
+      "link": "https://i.redd.it/wsuyo83dy4ic1.jpeg"
     },
-    "1679": {
-      "id": "1679",
+    "3844": {
+      "id": "3844",
       "sub_name": "dogpics",
       "title": "Hallo Fren",
-      "creator_id": "0265",
+      "creator_id": "5855",
       "link": "https://i.redd.it/akpraooq3nw91.jpg",
       "text": "Underrated, overcrazy"
     },
-    "4052": {
-      "id": "4052",
-      "sub_name": "catpics",
-      "title": "Prelude to a homicide",
-      "creator_id": "8384",
-      "link": "https://i.redd.it/wsuyo83dy4ic1.jpeg"
-    },
-    "7145": {
-      "id": "7145",
-      "sub_name": "catpics",
-      "title": "a",
-      "creator_id": "0265",
-      "link": "a",
-      "text": "a"
-    },
-    "0777": {
-      "id": "0777",
+    "8973": {
+      "id": "8973",
       "sub_name": "catpics",
       "title": "filing system for cats",
-      "creator_id": "0265",
+      "creator_id": "5855",
       "link": "https://preview.redd.it/aik7h7zqp1ic1.jpg?width=3024&format=pjpg&auto=webp&s=13f532faf8c8e626b2e76938be6cb4eabb58e352"
+    },
+    "9626": {
+      "id": "9626",
+      "sub_name": "dogpics",
+      "title": "goldie",
+      "creator_id": "3407",
+      "link": "https://i.redd.it/ts1jpcw2gvr01.jpg",
+      "text": "I stole this picture from reddit"
     }
   },
   "comments": {
-    "2613": {
-      "id": "2613",
-      "article_id": "1481",
-      "creator_id": "8384",
-      "ts": 1771810785873,
-      "text": "cats rule dogs drool"
-    },
-    "3434": {
-      "id": "3434",
-      "article_id": "1481",
-      "creator_id": "8384",
-      "ts": 1771810476873,
+    "2668": {
+      "id": "2668",
+      "article_id": "9626",
+      "creator_id": "3213",
+      "ts": 1772080929132,
       "text": "type is hard"
     },
-    "5070": {
-      "id": "5070",
-      "article_id": "1481",
-      "creator_id": "8384",
-      "ts": 1771810825873,
-      "text": "ha lol got em"
-    },
-    "7422": {
-      "id": "7422",
-      "article_id": "1481",
-      "creator_id": "8384",
-      "ts": 1771810365873,
+    "4357": {
+      "id": "4357",
+      "article_id": "9626",
+      "creator_id": "3213",
+      "ts": 1772080818132,
       "text": "cats rule dogs droo"
     },
-    "8918": {
-      "id": "8918",
-      "article_id": "1481",
-      "creator_id": "8384",
-      "ts": 1771810415873,
+    "5168": {
+      "id": "5168",
+      "article_id": "9626",
+      "creator_id": "3213",
+      "ts": 1772081238132,
+      "text": "cats rule dogs drool"
+    },
+    "5271": {
+      "id": "5271",
+      "article_id": "9626",
+      "creator_id": "3213",
+      "ts": 1772080868132,
       "text": "cats rule dogs"
     },
-    "0527": {
-      "id": "0527",
-      "article_id": "1481",
-      "creator_id": "8384",
-      "ts": 1771810615873,
+    "8196": {
+      "id": "8196",
+      "article_id": "9626",
+      "creator_id": "3213",
+      "ts": 1772081278132,
+      "text": "ha lol got em"
+    },
+    "0613": {
+      "id": "0613",
+      "article_id": "9626",
+      "creator_id": "3213",
+      "ts": 1772081068132,
       "text": "TYPING is hard"
     }
   },
   "users": {
-    "5624": {
-      "id": "5624",
-      "username": "dog",
-      "password_hash": "$2b$12$dx2LRaFiF/SsagLLuiNk3uD.gLZ1SAWxZDytKLdakvBHZw61TFBsG"
-    },
-    "8384": {
-      "id": "8384",
+    "3213": {
+      "id": "3213",
       "username": "cat",
-      "password_hash": "$2b$12$tt3oMxxLCJ7qnvdjdM3tJOLp2VX.zdls5SH0Fly8Y.Gd.v0lv6VIe"
+      "password_hash": "$2b$12$MtoC4/t.PYBjJ5Kr7sGPcO5vMCoyqGJKg/2NxxvysN/WR2dTKYOEO"
     },
-    "0265": {
-      "id": "0265",
+    "3407": {
+      "id": "3407",
+      "username": "dog",
+      "password_hash": "$2b$12$GjoUI2Nzc49RL0yFAYzKg.9vk.bzR6MkLx/qeVzy/eiOtfc0A9Pma"
+    },
+    "5855": {
+      "id": "5855",
       "username": "a",
-      "password_hash": "$2b$12$cY3FeSL.C.rzaPo3QQLipuuNC1OI58U37imS4lRkflc.UZIwpa.he"
+      "password_hash": "$2b$12$bDADV7aZmpJlI60wrx8jt.PB78mL03TP9VCuck9fKVC6pwP/Wr6Y."
     }
   }
 }

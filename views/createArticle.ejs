@@ -8,6 +8,8 @@
   <body>
       <% if (!user) { %>
           <p>You are not logged in</p>
+            <form action="/users/login" method="get"><button type="submit">Login</button></form>
+            <form action="/users/register" method="get"><button type="submit">Register</button></form>
       <% } else { %>
     <form action="/" method="get"><button type="submit">Home</button></form>
     <p>
@@ -17,7 +19,8 @@
     <form action="/users/logout" method="post">
       <button type="submit">Logout</button>
     </form>
-    <h1>Create a New Article in <%= sub.name %></h1>
+    <% if (sub) {%>
+    <h1>Create a New Article in <%= sub.name %> </h1>
     <form method="post" action="/articles/create">
         <label for="title">Title</label>
         <input type="text" name="title" id="title" />
@@ -33,6 +36,9 @@
         <button type="submit">Create Article!</button>
         <a href="/subs/show/<%= sub.name %>">Never Mind</a>
     </form>
+      <% } else { %>
+        <h1>Error: sub not found</h1>
+      <% } %>
     <% } %>
   </body>
 </html>

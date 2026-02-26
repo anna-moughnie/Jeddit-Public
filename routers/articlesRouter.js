@@ -13,7 +13,6 @@ router.get("/show/:id", (req, res) => {
 
 router.get("/create", (req, res) => {
   const subName = req.query.subName;
-  console.log(subName);
   const sub = db.subs.get_byName(subName);
   res.render("createArticle", { sub });
 });
