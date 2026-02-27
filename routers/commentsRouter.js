@@ -1,27 +1,54 @@
 const router = require("express").Router();
+const db = require("../jeddit-fake-db-pass");
 
 router.get("/show/:id", (req, res) => {
+  const commentID = req.params.id;
+  const comment = db.comments.get_byId(commentID);
+  const author = db.users.get_byId(comment.creator_id);
+  const article = db.articles.get_byId(comment.article_id);
 
+  res.render("comment", { c: comment, author, article });
 });
 
 router.post("/create", (req, res) => {
+  const { commentText, articleID } = req.body;
+  const article = db.articles.get_byId(articleID);
+  const creator = db.users.get_byId(req.session.userID);
+  const ts = Date.now();
 
+  const newComment = db.comments.create({
+    creator,
+    text: commentText,
+    article,
+    ts,
+  });
+  res.redirect(`/comments/show/${newComment.id}`);
 });
 
 router.get("/edit/:id", (req, res) => {
-
+  const commentID = req.params.id;
+  const comment = db.comments.get_byId(commentID);
+  res.render("editComment", { comment });
 });
 
 router.post("/edit/:id", (req, res) => {
+  const commentID = req.params.id;
+  const text = req.body.commentText;
 
+  db.comments.update({ id: commentID, text });
+  res.redirect(`/comments/show/${commentID}`);
 });
 
 router.get("/delete/:id", (req, res) => {
-
+  const comment = db.comments.get_byId(req.params.id);
+  res.render("deleteComment", { comment });
 });
 
 router.post("/delete/:id", (req, res) => {
-
+  const comment = db.comments.get_byId(req.params.id);
+  const article = db.articles.get_byId(comment.article_id);
+  db.comments.delete(req.params.id);
+  res.redirect(`/articles/show/${article.id}`);
 });
 
 module.exports = router;

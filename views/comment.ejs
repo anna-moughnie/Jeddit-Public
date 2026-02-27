@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment</title>
+</head>
+<body>
+    <form action="/" method="get"><button type="submit">Home</button></form>
+    <p>Logged in as <a href="users/profile/<%= user.id %>">"<%= user.username %>"</a></p>
+    <form action="/users/logout" method="post"><button type="submit">Logout</button></form>
+    <% if (!c) { %>
+        <h1>Comment not found</h1>
+    <% } else { %>
+
+        <% if (user.id === c.creator_id) { %>
+            <a href="/comments/edit/<%= c.id %>">Edit</a>
+            <a href="/comments/delete/<%= c.id %>">Delete</a>
+        <% } %>
+
+        <a href="/articles/show/<%= article.id %>">Back to <%= article.title %></a>
+        <p>
+    <% if (!author || !c) { %>
+        Author not found
+        <% } else { %>
+        <a href="/users/profile/<%= c.creator_id %>"><%= author.username %></a> 
+        <% } %>
+            at <%= new Date(c.ts).toString() %>: <%= c.text %></p>
+    <% } %>
+</body>
+</html>

@@ -1,6 +1,7 @@
 const express = require("express");
 const bodyParser = require("body-parser");
 const cookieSession = require("cookie-session");
+const requireLogin = require("./middleware/requireLogin");
 
 const db = require("./jeddit-fake-db-pass");
 const usersRouter = require("./routers/usersRouter.js");
@@ -33,7 +34,7 @@ app.set("view engine", "ejs");
 
 app.use("/subs", subsRouter);
 app.use("/articles", articlesRouter);
-app.use("/comments", commentsRouter);
+app.use("/comments", requireLogin, commentsRouter);
 app.use("/users", usersRouter);
 
 app.get("/", (req, res) => {
