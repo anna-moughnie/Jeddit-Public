@@ -62,6 +62,12 @@ router.post("/logout", (req, res) => {
   res.redirect("/");
 });
 
-router.get("/profile/:id", (req, res) => {});
+router.get("/profile/:id", (req, res) => {
+  const user = db.users.get_byId(req.params.id, {
+    with_articles: true,
+    with_comments: true,
+  });
+  res.render("profile", { user });
+});
 
 module.exports = router;

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= user.username %></title>
+</head>
+<body>
+
+    <form action="/" method="get"><button type="submit">Home</button></form>
+    <% if (!user) { %>
+        <p>You are not logged in</p>
+        <form action="/users/login" method="get"><button type="submit">Login</button></form>
+        <form action="/users/register" method="get"><button type="submit">Register</button></form>
+    <% } else { %>
+        <p>Logged in as <a href="/users/profile/<%= user.id %>">"<%= user.username %>"</a></p>
+        <form action="/users/logout" method="post"><button type="submit">Logout</button></form>
+    <% } %>
+
+    <h1>Aricles and Comments by <%= user.username %></h1>
+
+    <h2>Articles</h2>
+
+    <% if (!user.articles) { %>
+        <p>No articles to show</p>
+    <% } else { %>
+        <% user.articles.forEach(a => { %>
+            <div>
+                <a href="/articles/show/<%= a.id %>"><%= a.title %></a>
+            </div>
+        <% }); %> 
+    <% } %>
+
+    <h2>Comments</h2>
+
+    <% if (!user.comments) { %>
+        <p>No articles to show</p>
+    <% } else { %>
+        <% user.comments.forEach(c => { %>
+            <div>
+                <p>at <%= new Date(c.ts) %>: <a href="/comments/show/<%= c.id %>"><%= c.text %></a></p>
+            </div>
+        <% }); %> 
+    <% } %>
+
+</body>
+</html>

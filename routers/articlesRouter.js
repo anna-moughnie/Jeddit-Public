@@ -1,5 +1,6 @@
 const router = require("express").Router();
 const db = require("../jeddit-fake-db-pass");
+const requireLogin = require("../middleware/requireLogin");
 
 router.get("/show/:id", (req, res) => {
   const articleID = req.params.id;
@@ -11,7 +12,7 @@ router.get("/show/:id", (req, res) => {
   res.render("article", { article });
 });
 
-router.get("/create", (req, res) => {
+router.get("/create", requireLogin, (req, res) => {
   const subName = req.query.subName;
   const sub = db.subs.get_byName(subName);
   res.render("createArticle", { sub });

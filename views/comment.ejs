@@ -7,7 +7,7 @@
 </head>
 <body>
     <form action="/" method="get"><button type="submit">Home</button></form>
-    <p>Logged in as <a href="users/profile/<%= user.id %>">"<%= user.username %>"</a></p>
+    <p>Logged in as <a href="/users/profile/<%= user.id %>">"<%= user.username %>"</a></p>
     <form action="/users/logout" method="post"><button type="submit">Logout</button></form>
     <% if (!c) { %>
         <h1>Comment not found</h1>
