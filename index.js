@@ -3,7 +3,7 @@ const bodyParser = require("body-parser");
 const cookieSession = require("cookie-session");
 const requireLogin = require("./middleware/requireLogin");
 
-const db = require("./jeddit-fake-db-pass");
+const db = require("./jeddit-fake-db-exemp");
 const usersRouter = require("./routers/usersRouter.js");
 const subsRouter = require("./routers/subsRouter.js");
 const articlesRouter = require("./routers/articlesRouter.js");

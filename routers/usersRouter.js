@@ -1,5 +1,5 @@
 const router = require("express").Router();
-const db = require("../jeddit-fake-db-pass");
+const db = require("../jeddit-fake-db-exemp");
 const bcrypt = require("bcrypt");
 
 router.get("/login", (req, res) => {

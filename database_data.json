@@ -2,96 +2,234 @@
   "subs": {
     "dogpics": {
       "name": "dogpics",
-      "creator_id": "5810"
+      "creator_id": "3765"
     },
     "catpics": {
       "name": "catpics",
-      "creator_id": "3274"
+      "creator_id": "2849"
     }
   },
   "articles": {
-    "6597": {
-      "id": "6597",
+    "2596": {
+      "id": "2596",
       "sub_name": "dogpics",
-      "title": "goldie",
-      "creator_id": "5810",
-      "link": "https://i.redd.it/ts1jpcw2gvr01.jpg",
-      "text": "I stole this picture from reddit"
+      "title": "Hallo Fren",
+      "creator_id": "3090",
+      "link": "https://i.redd.it/akpraooq3nw91.jpg",
+      "ts": 1772321168690,
+      "text": "Underrated, overcrazy"
     },
-    "6713": {
-      "id": "6713",
-      "sub_name": "catpics",
-      "title": "Prelude to a homicide",
-      "creator_id": "3274",
-      "link": "https://i.redd.it/wsuyo83dy4ic1.jpeg"
-    },
-    "8998": {
-      "id": "8998",
+    "4112": {
+      "id": "4112",
       "sub_name": "catpics",
       "title": "filing system for cats",
-      "creator_id": "1566",
-      "link": "https://preview.redd.it/aik7h7zqp1ic1.jpg?width=3024&format=pjpg&auto=webp&s=13f532faf8c8e626b2e76938be6cb4eabb58e352"
+      "creator_id": "3090",
+      "link": "https://preview.redd.it/aik7h7zqp1ic1.jpg?width=3024&format=pjpg&auto=webp&s=13f532faf8c8e626b2e76938be6cb4eabb58e352",
+      "ts": 1772321168693
+    },
+    "7655": {
+      "id": "7655",
+      "sub_name": "catpics",
+      "title": "Prelude to a homicide",
+      "creator_id": "2849",
+      "link": "https://i.redd.it/wsuyo83dy4ic1.jpeg",
+      "ts": 1772321168692
+    },
+    "7757": {
+      "id": "7757",
+      "sub_name": "dogpics",
+      "title": "goldie",
+      "creator_id": "3765",
+      "link": "https://i.redd.it/ts1jpcw2gvr01.jpg",
+      "ts": 1772321168688,
+      "text": "I stole this picture from reddit"
     }
   },
   "comments": {
-    "2211": {
-      "id": "2211",
-      "article_id": "6597",
-      "creator_id": "3274",
-      "ts": 1772256903666,
-      "text": "cats rule dogs drool"
+    "1933": {
+      "id": "1933",
+      "article_id": "7757",
+      "creator_id": "2849",
+      "ts": 1772321163651,
+      "text": "cat's rule dog's drool",
+      "children": []
     },
-    "2653": {
-      "id": "2653",
-      "article_id": "6597",
-      "creator_id": "3274",
-      "ts": 1772256943666,
-      "text": "ha lol got em"
+    "2020": {
+      "id": "2020",
+      "article_id": "7757",
+      "creator_id": "2849",
+      "ts": 1772321156748,
+      "text": "type is hard",
+      "children": [
+        "2649"
+      ]
     },
-    "5025": {
-      "id": "5025",
-      "article_id": "6597",
-      "creator_id": "3274",
-      "ts": 1772256533666,
-      "text": "cats rule dogs"
+    "2149": {
+      "id": "2149",
+      "article_id": "7757",
+      "creator_id": "2849",
+      "ts": 1772321168203,
+      "text": "omg u dummy",
+      "parent": "5135",
+      "children": []
     },
-    "8058": {
-      "id": "8058",
-      "article_id": "6597",
-      "creator_id": "3274",
-      "ts": 1772256594666,
-      "text": "type is hard"
+    "2649": {
+      "id": "2649",
+      "article_id": "7757",
+      "creator_id": "3765",
+      "ts": 1772321156848,
+      "text": "hay cat r u ok?",
+      "parent": "2020",
+      "children": []
     },
-    "9512": {
-      "id": "9512",
-      "article_id": "6597",
-      "creator_id": "3274",
-      "ts": 1772256733666,
-      "text": "TYPING is hard"
+    "5135": {
+      "id": "5135",
+      "article_id": "7757",
+      "creator_id": "3765",
+      "ts": 1772321168203,
+      "text": "awesome!  what did u get?",
+      "parent": "0981",
+      "children": [
+        "2149"
+      ]
     },
-    "0190": {
-      "id": "0190",
-      "article_id": "6597",
-      "creator_id": "3274",
-      "ts": 1772256483667,
-      "text": "cats rule dogs droo"
+    "6281": {
+      "id": "6281",
+      "article_id": "7757",
+      "creator_id": "2849",
+      "ts": 1772321159035,
+      "text": "TYPING is hard",
+      "children": []
+    },
+    "8031": {
+      "id": "8031",
+      "article_id": "7757",
+      "creator_id": "2849",
+      "ts": 1772321152919,
+      "text": "cat",
+      "children": []
+    },
+    "0981": {
+      "id": "0981",
+      "article_id": "7757",
+      "creator_id": "2849",
+      "ts": 1772321167203,
+      "text": "ha lol got em",
+      "children": [
+        "5135"
+      ]
+    },
+    "0115": {
+      "id": "0115",
+      "article_id": "7757",
+      "creator_id": "2849",
+      "ts": 1772321155121,
+      "text": "cat's rule dog'",
+      "children": []
     }
   },
   "users": {
-    "1566": {
-      "id": "1566",
-      "username": "a",
-      "password_hash": "$2b$12$3LO.XGMgIJRhb9nlhU8k4eC40WvuMtWHlqzCqDf/tXfxCCyCkWEx."
-    },
-    "3274": {
-      "id": "3274",
+    "2849": {
+      "id": "2849",
       "username": "cat",
-      "password_hash": "$2b$12$6.jFdL8pol9s0q4XHsyxUOvspsCIp73Pb9xfdDJ4KcjpRWqqAx8DO"
+      "password_hash": "$2b$12$iiBXEyt7a.DR27vQsxc/f.dIL/4ImI9GYfgGy.SadPddIKudMmMPG"
     },
-    "5810": {
-      "id": "5810",
+    "3090": {
+      "id": "3090",
+      "username": "a",
+      "password_hash": "$2b$12$3JE1irtatY1kmsDtq1.yzu6am3IXUkixuq98yfeNn2DUDcwbCnPPS"
+    },
+    "3765": {
+      "id": "3765",
       "username": "dog",
-      "password_hash": "$2b$12$1QRr6Sk6yHjmLieBfLW2fezSfneV1lYo84POxQ4RSva6eVu8NfN22"
+      "password_hash": "$2b$12$YOiqVZRE67lYGQs3rLiIQuoThh44QU.UAtHulBLIKHTgZnAGzSDqO"
+    }
+  },
+  "articles_votes": {
+    "3765;7757": {
+      "article_id": "7757",
+      "voter_id": "3765",
+      "vote_value": 1
+    },
+    "3090;2596": {
+      "article_id": "2596",
+      "voter_id": "3090",
+      "vote_value": 1
+    },
+    "2849;7655": {
+      "article_id": "7655",
+      "voter_id": "2849",
+      "vote_value": 1
+    },
+    "3090;4112": {
+      "article_id": "4112",
+      "voter_id": "3090",
+      "vote_value": 1
+    }
+  },
+  "comments_votes": {
+    "2849;0981": {
+      "comment_id": "0981",
+      "voter_id": "2849",
+      "vote_value": 1
+    },
+    "2849;1933": {
+      "comment_id": "1933",
+      "voter_id": "2849",
+      "vote_value": 1
+    },
+    "2849;6281": {
+      "comment_id": "6281",
+      "voter_id": "2849",
+      "vote_value": 1
+    },
+    "2849;2020": {
+      "comment_id": "2020",
+      "voter_id": "2849",
+      "vote_value": 1
+    },
+    "2849;0115": {
+      "comment_id": "0115",
+      "voter_id": "2849",
+      "vote_value": 1
+    },
+    "2849;8031": {
+      "comment_id": "8031",
+      "voter_id": "2849",
+      "vote_value": 1
+    },
+    "3765;2649": {
+      "comment_id": "2649",
+      "voter_id": "3765",
+      "vote_value": 1
+    },
+    "3765;1933": {
+      "comment_id": "1933",
+      "voter_id": "3765",
+      "vote_value": -1
+    },
+    "3765;5135": {
+      "comment_id": "5135",
+      "voter_id": "3765",
+      "vote_value": 1
+    },
+    "2849;2149": {
+      "comment_id": "2149",
+      "voter_id": "2849",
+      "vote_value": 1
+    },
+    "3090;2149": {
+      "comment_id": "2149",
+      "voter_id": "3090",
+      "vote_value": 1
+    }
+  },
+  "mods": {
+    "dogpics": {
+      "3765": true
+    },
+    "catpics": {
+      "2849": true
     }
   }
 }

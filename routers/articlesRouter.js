@@ -1,5 +1,5 @@
 const router = require("express").Router();
-const db = require("../jeddit-fake-db-pass");
+const db = require("../jeddit-fake-db-exemp");
 const requireLogin = require("../middleware/requireLogin");
 
 router.get("/show/:id", (req, res) => {
@@ -8,6 +8,8 @@ router.get("/show/:id", (req, res) => {
     withComments: true,
     withCreator: true,
   });
+
+  article.isImage = /\.(jpg|jpeg|png|gif)$/i.test(article.link);
 
   res.render("articles/article", { article });
 });

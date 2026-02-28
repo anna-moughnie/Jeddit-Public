@@ -41,7 +41,13 @@
     %>
 
     <h1><%= article.title %></h1>
-    <a href="<%= link %>"><%= article.link %></a>
+
+    <% if (!article.isImage) { %>
+        <a href="<%= link %>"><%= article.link %></a>
+    <% } else { %>
+        <img src="<%= link %>">
+    <% } %>    
+
     <p>posted by <a href="/users/profile/<%= article.creator_id %>"><%= article.creator.username %></a></p>
     <p><%= article.text %></p>
     <h2>Comments</h2>
