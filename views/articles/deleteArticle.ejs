@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete <%= article.title %></title>
+  </head>
+  <body>
+    <form action="/" method="get"><button type="submit">Home</button></form>
+    <p>
+      Logged in as
+      <a href="/users/profile/<%= user.id %>">"<%= user.username %>"</a>
+    </p>
+    <form action="/users/logout" method="post">
+      <button type="submit">Logout</button>
+    </form>
+
+    <h1>Delete Your Article <%= article.title %>?</h1>
+
+    <form action="/articles/delete/<%= article.id %>" method="post">
+      <button type="submit">Delete</button>
+    </form>
+
+    <form action="/articles/show/<%= article.id %>" method="get">
+      <button type="submit">Never Mind</button>
+    </form>
+  </body>
+</html>

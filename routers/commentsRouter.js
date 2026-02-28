@@ -7,7 +7,7 @@ router.get("/show/:id", (req, res) => {
   const author = db.users.get_byId(comment.creator_id);
   const article = db.articles.get_byId(comment.article_id);
 
-  res.render("comment", { c: comment, author, article });
+  res.render("comments/comment", { c: comment, author, article });
 });
 
 router.post("/create", (req, res) => {
@@ -28,7 +28,7 @@ router.post("/create", (req, res) => {
 router.get("/edit/:id", (req, res) => {
   const commentID = req.params.id;
   const comment = db.comments.get_byId(commentID);
-  res.render("editComment", { comment });
+  res.render("comments/editComment", { comment });
 });
 
 router.post("/edit/:id", (req, res) => {
@@ -41,7 +41,7 @@ router.post("/edit/:id", (req, res) => {
 
 router.get("/delete/:id", (req, res) => {
   const comment = db.comments.get_byId(req.params.id);
-  res.render("deleteComment", { comment });
+  res.render("comments/deleteComment", { comment });
 });
 
 router.post("/delete/:id", (req, res) => {

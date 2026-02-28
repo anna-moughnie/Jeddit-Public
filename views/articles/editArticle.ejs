@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit <% article.title %></title>
+  </head>
+  <body>
+    <form action="/" method="get"><button type="submit">Home</button></form>
+    <p>
+      Logged in as
+      <a href="/users/profile/<%= user.id %>">"<%= user.username %>"</a>
+    </p>
+    <form action="/users/logout" method="post">
+      <button type="submit">Logout</button>
+    </form>
+
+    <h1>Edit Your Article in <%= article.sub_name %></h1>
+
+    <form action="/articles/edit/<%= article.id %>" method="post">
+      <label for="title">Title</label>
+      <input type="text" name="title" id="title" value="<%= article.title %>" />
+
+      <label for="link">Link</label>
+      <input type="text" name="link" id="link" value="<%=article.link %>" />
+
+      <label for="content"></label>
+      <textarea name="content" id="content"><%= article.text %></textarea>
+
+      <button type="submit">Update Article</button>
+    </form>
+    <form action="/articles/show/<%= article.id %>">
+      <button type="submit">Never Mind</button>
+    </form>
+  </body>
+</html>

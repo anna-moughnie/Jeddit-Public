@@ -6,6 +6,7 @@
     <title><%= article.title %></title>
 </head>
 <body>
+
     <form action="/" method="get"><button type="submit">Home</button></form>
     <% if (!user) { %>
         <p>You are not logged in</p>
@@ -17,13 +18,30 @@
     <% } %>
 
     <a href="/subs/show/<%= article.sub_name %>">back to <%= article.sub_name %></a>
-    <% if (user.id === article.creator_id) { %>
-        <form action="/articles/edit/<%= article.id %>"><button type="submit">Edit this article</button></form>
-        <form action="/articles/delete/<%= article.id %>"><button type="submit">Delete this article</button></form>
-    <% } %>
+
+    <% if (user) { %>
+
+        <% if (user.id === article.creator_id) { %>
+            <form action="/articles/edit/<%= article.id %>" method="get">
+                <button type="submit">Edit this article</button>
+            </form>
+
+            <form action="/articles/delete/<%= article.id %>" method="get">
+                <button type="submit">Delete this article</button>
+            </form>
+        <% } %>
+
+    <% } %> <!--This would not work if I combined the if statements with && and I don't know why-->
+
+    <%
+    let link = article.link;
+    if (!/^https?:\/\//i.test(link)) { // Used an LLM for the regex, took the time to understand it
+        link = "https://" + link;
+    }
+    %>
 
     <h1><%= article.title %></h1>
-    <a href="<%= article.link %>"><%= article.link %></a>
+    <a href="<%= link %>"><%= article.link %></a>
     <p>posted by <a href="/users/profile/<%= article.creator_id %>"><%= article.creator.username %></a></p>
     <p><%= article.text %></p>
     <h2>Comments</h2>
@@ -32,6 +50,7 @@
         <form method="post" action="/comments/create">
             <label for="commentText">Make Your Own Comment</label>
             <textarea name="commentText" id="commentText"></textarea>
+
             <input type="hidden" name="articleID" value="<%= article.id %>">
             <button type="submit">Create Comment!</button>
         </form>
@@ -47,9 +66,13 @@
                 <%= c.text %></p>
             <% } %>
 
-            <% if (user.id === c.creator_id) { %>
-                <a href="/comments/edit/<%= c.id %>">Edit</a>
-                <a href="/comments/delete/<%= c.id %>">Delete</a>
+            <% if (user) { %>
+
+                <% if (user.id === c.creator_id) { %>
+                    <a href="/comments/edit/<%= c.id %>">Edit</a>
+                    <a href="/comments/delete/<%= c.id %>">Delete</a>
+                <% } %>
+
             <% } %>
     <% }); } %>
 </body>

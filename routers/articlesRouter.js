@@ -9,13 +9,13 @@ router.get("/show/:id", (req, res) => {
     withCreator: true,
   });
 
-  res.render("article", { article });
+  res.render("articles/article", { article });
 });
 
 router.get("/create", requireLogin, (req, res) => {
   const subName = req.query.subName;
   const sub = db.subs.get_byName(subName);
-  res.render("createArticle", { sub });
+  res.render("articles/createArticle", { sub });
 });
 
 router.post("/create", (req, res) => {
@@ -35,12 +35,42 @@ router.post("/create", (req, res) => {
   }
 });
 
-router.get("/edit/:id", (req, res) => {});
+router.get("/edit/:id", requireLogin, (req, res) => {
+  const article = db.articles.get_byId(req.params.id);
+  const userID = req.session.userID;
 
-router.post("/edit/:id", (req, res) => {});
+  if (userID !== article.creator_id) {
+    res.redirect(`/articles/show/${article.id}`);
+  } else {
+    res.render("articles/editArticle", { article });
+  }
+});
 
-router.get("/delete/:id", (req, res) => {});
+router.post("/edit/:id", (req, res) => {
+  const { title, link, content } = req.body;
+  const id = req.params.id;
 
-router.post("/delete/:id", (req, res) => {});
+  db.articles.update({ id, title, link, text: content });
+  res.redirect(`/articles/show/${id}`);
+});
+
+router.get("/delete/:id", (req, res) => {
+  const article = db.articles.get_byId(req.params.id);
+  const userID = req.session.userID;
+
+  if (userID !== article.creator_id) {
+    res.redirect(`/articles/show/${article.id}`);
+  } else {
+    res.render("articles/deleteArticle", { article });
+  }
+});
+
+router.post("/delete/:id", (req, res) => {
+  const id = req.params.id;
+  const article = db.articles.get_byId(id);
+
+  db.articles.delete(id);
+  res.redirect(`/subs/show/${article.sub_name}`);
+});
 
 module.exports = router;

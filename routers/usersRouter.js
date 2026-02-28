@@ -5,7 +5,7 @@ const bcrypt = require("bcrypt");
 router.get("/login", (req, res) => {
   const id = req.session.userID || null;
   if (id) return res.redirect(req.get("Referrer") || "/");
-  res.render("login");
+  res.render("users/login");
 });
 
 router.post("/login", async (req, res) => {
@@ -35,9 +35,10 @@ router.post("/login", async (req, res) => {
 });
 
 router.get("/register", (req, res) => {
-  const id = req.session.id || null;
+  const id = req.session.userID || null;
   if (id) return res.redirect(req.get("Referrer") || "/");
-  res.render("register");
+
+  res.render("users/register");
 });
 
 router.post("/register", (req, res) => {
@@ -53,7 +54,6 @@ router.post("/register", (req, res) => {
   } catch (err) {
     console.log(err);
     res.send(err);
-    // remember to implement proper err message here and the other try catch
   }
 });
 
@@ -67,7 +67,7 @@ router.get("/profile/:id", (req, res) => {
     with_articles: true,
     with_comments: true,
   });
-  res.render("profile", { user });
+  res.render("users/profile", { user });
 });
 
 module.exports = router;
