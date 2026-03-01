@@ -64,8 +64,8 @@ router.post("/logout", (req, res) => {
 
 router.get("/profile/:id", (req, res) => {
   const user = db.users.get_byId(req.params.id, {
-    with_articles: true,
-    with_comments: true,
+    withArticles: true,
+    withComments: true,
   });
   res.render("users/profile", { userObj: user });
 });
