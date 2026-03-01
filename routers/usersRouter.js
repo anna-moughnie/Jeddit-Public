@@ -67,7 +67,7 @@ router.get("/profile/:id", (req, res) => {
     with_articles: true,
     with_comments: true,
   });
-  res.render("users/profile", { user });
+  res.render("users/profile", { userObj: user });
 });
 
 module.exports = router;
