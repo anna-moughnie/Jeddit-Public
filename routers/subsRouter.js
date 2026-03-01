@@ -11,8 +11,22 @@ router.get("/list", (req, res) => {
 router.get("/show/:id", (req, res) => {
   const subName = req.params.id;
   const sub = db.subs.get_byName(subName);
+  const ordering = req.query.ordering || "top";
+
+  const sorters = {
+    top: (a, b) => b.upvotes - b.downvotes - (a.upvotes - a.downvotes),
+
+    ragebait: (a, b) => b.downvotes - a.downvotes,
+
+    new: (a, b) => b.ts - a.ts,
+
+    old: (a, b) => a.ts - b.ts,
+  };
+
   const articles = db.articles.get_byFilter((a) => a.sub_name === subName, {
     withVotes: true,
+    withCreator: true,
+    order_by: sorters[ordering],
   });
 
   if (req.session.userID) {

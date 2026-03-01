@@ -26,7 +26,7 @@
     <% } %>
     <h2>Top Articles</h2>
 
-    <form action="/subs/show/<%= sub.id %>" method="get">
+    <form action="/subs/show/<%= sub.name %>" method="get">
         <label for="ordering">Order By:</label>
 
         <select name="ordering" id="ordering">
@@ -68,7 +68,7 @@
                                 <% } %>>↓</button></form>
                             <% } %>
                         </td>
-                        <td>posted by <%= a.creator_id %><%= new Date(a.ts) %></td>
+                        <td>posted by <a href="<%= a.creator.id %>"><%= a.creator.username %></a> at <%= new Date(a.ts) %></td>
                     </tr>
                 </table>
             </li>
