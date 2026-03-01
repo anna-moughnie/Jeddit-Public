@@ -24,9 +24,47 @@
     </form>
     <% } %>
     <h2>Top Articles</h2>
+
+    <form action="/subs/show/<%= sub.id %>" method="get">
+        <label for="ordering">Order By:</label>
+
+        <select name="ordering" id="">
+            <option selected value="top">Top</option>
+            <option value="ragebait">Ragebait</option>
+            <option value="new">New</option>
+            <option value="old">Old</option>
+        </select>
+
+        <button type="submit">Reorder!</button>
+    </form>
+
     <ul>
         <% articles.forEach(a => { %>
-            <li><a href="/articles/show/<%= a.id %>"><%= a.title %></a></li>
+            <li>
+                <table>
+                    <tr>
+                        <td>1</td>
+                        <td>
+                            <% if (user) { %>
+                            <form action=""><button>↑</button></form>
+                            <% } %>
+                        </td>
+                        <td>
+                            <a href="/articles/show/<%= a.id %>"><%= a.title %></a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td>
+                            <% if (user) { %>
+                            <form action=""><button>↓</button></form>
+                            <% } %>
+                        </td>
+                        <td>posted by <%= a.creator_id %><%= new Date(a.ts) %></td>
+                    </tr>
+                </table>
+            </li>
         <% });  %>
     </ul>
 </body>

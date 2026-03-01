@@ -20,7 +20,7 @@ router.get("/create", requireLogin, (req, res) => {
   res.render("articles/createArticle", { sub });
 });
 
-router.post("/create", (req, res) => {
+router.post("/create", requireLogin, (req, res) => {
   const { subName, title, link, content } = req.body;
   try {
     const article = db.articles.create({
@@ -48,7 +48,7 @@ router.get("/edit/:id", requireLogin, (req, res) => {
   }
 });
 
-router.post("/edit/:id", (req, res) => {
+router.post("/edit/:id", requireLogin, (req, res) => {
   const { title, link, content } = req.body;
   const id = req.params.id;
 
@@ -56,7 +56,7 @@ router.post("/edit/:id", (req, res) => {
   res.redirect(`/articles/show/${id}`);
 });
 
-router.get("/delete/:id", (req, res) => {
+router.get("/delete/:id", requireLogin, (req, res) => {
   const article = db.articles.get_byId(req.params.id);
   const userID = req.session.userID;
 
@@ -67,12 +67,22 @@ router.get("/delete/:id", (req, res) => {
   }
 });
 
-router.post("/delete/:id", (req, res) => {
+router.post("/delete/:id", requireLogin, (req, res) => {
   const id = req.params.id;
   const article = db.articles.get_byId(id);
 
   db.articles.delete(id);
   res.redirect(`/subs/show/${article.sub_name}`);
+});
+
+router.post("/vote/:id/:votevalue", requireLogin, (req, res) => {
+  const articleID = req.params.id;
+  const voteValue = Number(req.params.votevalue);
+  const userID = req.session.userID;
+
+  if (!voteValue === 1 || !voteValue === -1) {
+    res.status(400).send("Invalid Vote");
+  }
 });
 
 module.exports = router;

@@ -48,7 +48,8 @@
         <img src="<%= link %>">
     <% } %>    
 
-    <p>posted by <a href="/users/profile/<%= article.creator_id %>"><%= article.creator.username %></a></p>
+    <p>posted by <a href="/users/profile/<%= article.creator_id %>"><%= article.creator.username %></a>
+         at <%= new Date(article.ts)  %></p>
     <p><%= article.text %></p>
     <h2>Comments</h2>
 
