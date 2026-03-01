@@ -13,6 +13,10 @@ router.get("/show/:id", (req, res) => {
     ...(req.session.userID && { withCurrentVote: req.session.userID }),
   });
 
+  if (!article) {
+    return res.status(404).send("Error: Article not found");
+  }
+
   const sorters = {
     top: (a, b) => b.upvotes - b.downvotes - (a.upvotes - a.downvotes),
 
@@ -28,7 +32,7 @@ router.get("/show/:id", (req, res) => {
     {
       withVotes: true,
       withCreator: true,
-      withCurrentVote: req.session.userID,
+      ...(req.session.userID && { withCurrentVote: req.session.userID }),
       order_by: sorters[ordering],
     },
   );

@@ -53,7 +53,7 @@ router.post("/register", (req, res) => {
     res.redirect("/");
   } catch (err) {
     console.log(err);
-    res.send(err);
+    return res.status(500).send(`${err}`);
   }
 });
 
@@ -67,6 +67,11 @@ router.get("/profile/:id", (req, res) => {
     withArticles: true,
     withComments: true,
   });
+
+  if (!user) {
+    return res.status(404).send("Error: User not found");
+  }
+
   res.render("users/profile", { userObj: user });
 });
 

@@ -13,6 +13,10 @@ router.get("/show/:id", (req, res) => {
   const sub = db.subs.get_byName(subName);
   const ordering = req.query.ordering || "top";
 
+  if (!sub) {
+    return res.status(404).send("Error: Sub not found");
+  }
+
   const sorters = {
     top: (a, b) => b.upvotes - b.downvotes - (a.upvotes - a.downvotes),
 

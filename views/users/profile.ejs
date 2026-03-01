@@ -21,7 +21,7 @@
 
     <h2>Articles</h2>
 
-    <% if (!userObj.articles) { %>
+    <% if (userObj.articles.length === 0) { %>
         <p>No articles to show</p>
     <% } else { %>
         <% userObj.articles.forEach(a => { %>
@@ -33,12 +33,19 @@
 
     <h2>Comments</h2>
 
-    <% if (!userObj.comments) { %>
+    <% if (userObj.comments.length === 0) { %>
         <p>No articles to show</p>
     <% } else { %>
         <% userObj.comments.forEach(c => { %>
             <div>
-                <p>at <%= new Date(c.ts) %>: <a href="/comments/show/<%= c.id %>"><%= c.text %></a></p>
+                <p>at <%= new Date(c.ts) %>: 
+                    
+                    <% if (user) { %>
+                    <a href="/comments/show/<%= c.id %>"><%= c.text %></a>
+                    <% } else { %>
+                        <%= c.text %>
+                    <% } %>
+                </p>
             </div>
         <% }); %> 
     <% } %>

@@ -68,7 +68,7 @@
                                 <% } %>>↓</button></form>
                             <% } %>
                         </td>
-                        <td>posted by <a href="<%= a.creator.id %>"><%= a.creator.username %></a> at <%= new Date(a.ts) %></td>
+                        <td>posted by <a href="/users/profile/<%= a.creator.id %>"><%= a.creator.username %></a> at <%= new Date(a.ts) %></td>
                     </tr>
                 </table>
             </li>
