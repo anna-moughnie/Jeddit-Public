@@ -4,12 +4,29 @@ const requireLogin = require("../middleware/requireLogin");
 
 router.get("/show/:id", (req, res) => {
   const articleID = req.params.id;
+  const ordering = req.query.ordering;
+
   const article = db.articles.get_byId(articleID, {
     withComments: true,
     withCreator: true,
     withVotes: true,
     ...(req.session.userID && { withCurrentVote: req.session.userID }),
   });
+
+  const sorters = {
+    top: (a, b) => b.upvotes - b.downvotes - (a.upvotes - a.downvotes),
+
+    ragebait: (a, b) => b.downvotes - a.downvotes,
+
+    new: (a, b) => b.ts - a.ts,
+
+    old: (a, b) => a.ts - b.ts,
+  };
+
+  article.comments = db.comments.get_byFilter(
+    (c) => c.article_id === articleID,
+    { withVotes: true, withCreator: true, order_by: sorters[ordering] },
+  );
 
   article.isImage = /\.(jpg|jpeg|png|gif)$/i.test(article.link);
 

@@ -96,8 +96,26 @@
 
     <% if (article.comments.length === 0) { %>
         <p>No comments to show</p>
-    <% } else { article.comments.forEach(c => { %>
+    <% } else {  %>
+    
+        <br>
 
+        <form action="/articles/show/<%= article.id %>" method="get">
+            <label for="ordering">Order By:</label>
+
+            <select name="ordering" id="ordering">
+                <option selected value="top">Top</option>
+                <option value="ragebait">Ragebait</option>
+                <option value="new">New</option>
+                <option value="old">Old</option>
+            </select>
+
+            <button type="submit">Reorder!</button>
+        </form>
+
+        <br>
+
+        <% article.comments.forEach(c => { %>
         <% if (user) { %>
             <table>
                 <tr>
