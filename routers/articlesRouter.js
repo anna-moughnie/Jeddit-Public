@@ -8,7 +8,7 @@ router.get("/show/:id", (req, res) => {
     withComments: true,
     withCreator: true,
     withVotes: true,
-    withCurrentVote: req.session.userID,
+    ...(req.session.userID && { withCurrentVote: req.session.userID }),
   });
 
   article.isImage = /\.(jpg|jpeg|png|gif)$/i.test(article.link);

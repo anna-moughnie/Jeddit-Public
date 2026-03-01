@@ -48,7 +48,7 @@
                         <td>
                             <% if (user) { %>
                             <form method="post" action="/articles/vote/<%= article.id %>/1">
-                                <button type="submit"<% if (article.current_vote.vote_value === 1) { %>
+                                <button type="submit"<% if (article.current_vote?.vote_value === 1) { %>
                                     class="green"
                                 <% } %>>↑</button></form>
                             <% } %>
@@ -63,7 +63,7 @@
                         <td>
                             <% if (user) { %>
                             <form method="post" action="/articles/vote/<%= article.id %>/-1" >
-                                <button type="submit" <% if (article.current_vote.vote_value === -1) { %>
+                                <button type="submit" <% if (article.current_vote?.vote_value === -1) { %>
                                     class="red"
                                 <% } %>>↓</button></form>
                             <% } %>
@@ -97,21 +97,54 @@
     <% if (article.comments.length === 0) { %>
         <p>No comments to show</p>
     <% } else { article.comments.forEach(c => { %>
-            <p><a href="/users/profile/<%= c.creator_id %>"><%= c.creator.username %></a> at <%= new Date(c.ts).toString() %>: 
-            <% if (user) { %>
-                <a href="/comments/show/<%= c.id %>"><%= c.text %></a></p>
-                <% } else { %>
-                <%= c.text %></p>
-            <% } %>
 
-            <% if (user) { %>
+        <% if (user) { %>
+            <table>
+                <tr>
+                    <td><%= (c.upvotes || 0) - (c.downvotes || 0) %></td>
+                    <td>
+                        <form action="/comments/vote/<%= c.id %>/1" method="post">
+                            <button type="submit" <% if (c.current_vote?.vote_value === 1) { %>class="green"<% } %>>↑</button>
+                        </form>
+                    </td>
 
-                <% if (user.id === c.creator_id) { %>
-                    <a href="/comments/edit/<%= c.id %>">Edit</a>
-                    <a href="/comments/delete/<%= c.id %>">Delete</a>
-                <% } %>
+                    <td><a href="/users/profile/<%= c.creator_id %>"><%= c.creator.username %></a> at <%= new Date(c.ts).toString() %>: 
+                        <a href="/comments/show/<%= c.id %>"><%= c.text %></a>
+                    </td>
+                    
+                    <% if (user.id === c.creator_id) { %>
+                        <td><a href="/comments/edit/<%= c.id %>">Edit</a></td>
+                        <td><a href="/comments/delete/<%= c.id %>">Delete</a></td>
+                    <% } %>
+                </tr>
 
-            <% } %>
+                <tr>
+                    <td></td>
+                    <td>
+                        <form action="/comments/vote/<%= c.id %>/-1" method="post">
+                            <button type="submit" <% if (c.current_vote?.vote_value === -1) { %>class="red"<% } %>>↓</button>
+                        </form>
+                    </td>
+                </tr>
+            </table>
+        <% } else { %>
+            <table>
+                <tr>
+                    <td><%= (c.upvotes || 0) - (c.downvotes || 0) %></td>
+                    <td></td>
+
+                    <td><a href="/users/profile/<%= c.creator_id %>"><%= c.creator.username %></a> 
+                        at <%= new Date(c.ts).toString() %>: <%= c.text %>
+                    </td>
+                    
+                </tr>
+
+                <tr>
+                    <td></td>
+                    
+                </tr>
+            </table>
+        <% } %>
     <% }); } %>
 </body>
 </html>

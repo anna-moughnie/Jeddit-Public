@@ -51,4 +51,39 @@ router.post("/delete/:id", (req, res) => {
   res.redirect(`/articles/show/${article.id}`);
 });
 
+router.post("vote/:id/:votevalue", (req, res) => {
+  const id = req.params.id;
+  const article = db.articles.get_byId(id);
+
+  db.articles.delete(id);
+  res.redirect(`/subs/show/${article.sub_name}`);
+});
+
+router.post("/vote/:id/:votevalue", (req, res) => {
+  const commentID = req.params.id;
+  const voteValue = Number(req.params.votevalue);
+  const userID = req.session.userID;
+
+  if (![1, -1].includes(voteValue)) {
+    res.status(400).send("Invalid Vote");
+  }
+
+  const existingVote = db.comments.get_vote({
+    comment: commentID,
+    voter: userID,
+  });
+
+  if (existingVote && existingVote.vote_value === voteValue) {
+    db.comments.remove_vote({ comment: commentID, voter: userID });
+  } else {
+    db.comments.set_vote({
+      comment: commentID,
+      voter: userID,
+      vote_value: voteValue,
+    });
+  }
+
+  res.redirect(req.get("Referrer") || "/");
+});
+
 module.exports = router;
