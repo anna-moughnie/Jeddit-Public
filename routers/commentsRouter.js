@@ -3,7 +3,11 @@ const db = require("../jeddit-fake-db-exemp");
 
 router.get("/show/:id", (req, res) => {
   const commentID = req.params.id;
-  const comment = db.comments.get_byId(commentID);
+  const comment = db.comments.get_byId(commentID, {
+    withCreator: true,
+    withVotes: true,
+    ...(req.session.userID && { withCurrentVote: req.session.userID }),
+  });
   const author = db.users.get_byId(comment.creator_id);
   const article = db.articles.get_byId(comment.article_id);
 
