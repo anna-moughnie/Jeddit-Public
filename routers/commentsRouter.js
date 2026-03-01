@@ -6,6 +6,7 @@ router.get("/show/:id", (req, res) => {
   const comment = db.comments.get_byId(commentID, {
     withCreator: true,
     withVotes: true,
+    withCurrentVote: req.session.userID,
     ...(req.session.userID && { withCurrentVote: req.session.userID }),
   });
   const author = db.users.get_byId(comment.creator_id);
@@ -55,13 +56,13 @@ router.post("/delete/:id", (req, res) => {
   res.redirect(`/articles/show/${article.id}`);
 });
 
-router.post("vote/:id/:votevalue", (req, res) => {
-  const id = req.params.id;
-  const article = db.articles.get_byId(id);
+// router.post("vote/:id/:votevalue", (req, res) => {
+//   const id = req.params.id;
+//   const article = db.articles.get_byId(id);
 
-  db.articles.delete(id);
-  res.redirect(`/subs/show/${article.sub_name}`);
-});
+//   db.articles.delete(id);
+//   res.redirect(`/subs/show/${article.sub_name}`);
+// });
 
 router.post("/vote/:id/:votevalue", (req, res) => {
   const commentID = req.params.id;

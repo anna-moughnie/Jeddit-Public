@@ -25,7 +25,12 @@ router.get("/show/:id", (req, res) => {
 
   article.comments = db.comments.get_byFilter(
     (c) => c.article_id === articleID,
-    { withVotes: true, withCreator: true, order_by: sorters[ordering] },
+    {
+      withVotes: true,
+      withCreator: true,
+      withCurrentVote: req.session.userID,
+      order_by: sorters[ordering],
+    },
   );
 
   article.isImage = /\.(jpg|jpeg|png|gif)$/i.test(article.link);

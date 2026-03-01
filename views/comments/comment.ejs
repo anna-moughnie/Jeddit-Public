@@ -21,7 +21,7 @@
                 <td><%= (c.upvotes || 0) - (c.downvotes || 0) %></td>
                     <td>
                         <form action="/comments/vote/<%= c.id %>/1" method="post">
-                            <button type="submit" <% if (c.currentVote === 1) { %>class="green"<% } %>>↑</button>
+                            <button type="submit" <% if (c.current_vote?.vote_value === 1) { %>class="green"<% } %>>↑</button>
                         </form>
                     </td>
 
@@ -39,7 +39,7 @@
                     <td></td>
                     <td>
                         <form action="/comments/vote/<%= c.id %>/-1" method="post">
-                            <button type="submit" <% if (c.currentVote === -1) { %>class="red"<% } %>>↓</button>
+                            <button type="submit" <% if (c.current_vote?.vote_value === -1) { %>class="red"<% } %>>↓</button>
                         </form>
                     </td>
                 </tr>
