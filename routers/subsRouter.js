@@ -11,7 +11,17 @@ router.get("/list", (req, res) => {
 router.get("/show/:id", (req, res) => {
   const subName = req.params.id;
   const sub = db.subs.get_byName(subName);
-  const articles = db.articles.get_byFilter((a) => a.sub_name === subName);
+  const articles = db.articles.get_byFilter((a) => a.sub_name === subName, {
+    withVotes: true,
+  });
+
+  if (req.session.userID) {
+    articles.forEach((a) => {
+      a.currentVote =
+        db.articles.get_vote({ article: a.id, voter: req.session.userID })
+          ?.vote_value || 0;
+    });
+  }
 
   res.render("subs/subjeddit", {
     articles,

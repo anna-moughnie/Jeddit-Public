@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= sub.name  %></title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <form action="/" method="get"><button type="submit">Home</button></form>
@@ -28,7 +29,7 @@
     <form action="/subs/show/<%= sub.id %>" method="get">
         <label for="ordering">Order By:</label>
 
-        <select name="ordering" id="">
+        <select name="ordering" id="ordering">
             <option selected value="top">Top</option>
             <option value="ragebait">Ragebait</option>
             <option value="new">New</option>
@@ -43,10 +44,13 @@
             <li>
                 <table>
                     <tr>
-                        <td>1</td>
+                        <td><%= (a.upvotes || 0) - (a.downvotes || 0) %></td>
                         <td>
                             <% if (user) { %>
-                            <form action=""><button>↑</button></form>
+                            <form method="post" action="/articles/vote/<%= a.id %>/1">
+                                <button type="submit"<% if (a.currentVote === 1) { %>
+                                    class="green"
+                                <% } %>>↑</button></form>
                             <% } %>
                         </td>
                         <td>
@@ -58,7 +62,10 @@
                         <td></td>
                         <td>
                             <% if (user) { %>
-                            <form action=""><button>↓</button></form>
+                            <form method="post" action="/articles/vote/<%= a.id %>/-1" >
+                                <button type="submit" <% if (a.currentVote === -1) { %>
+                                    class="red"
+                                <% } %>>↓</button></form>
                             <% } %>
                         </td>
                         <td>posted by <%= a.creator_id %><%= new Date(a.ts) %></td>

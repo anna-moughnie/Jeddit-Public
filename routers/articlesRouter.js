@@ -7,6 +7,8 @@ router.get("/show/:id", (req, res) => {
   const article = db.articles.get_byId(articleID, {
     withComments: true,
     withCreator: true,
+    withVotes: true,
+    withCurrentVote: req.session.userID,
   });
 
   article.isImage = /\.(jpg|jpeg|png|gif)$/i.test(article.link);
@@ -80,9 +82,26 @@ router.post("/vote/:id/:votevalue", requireLogin, (req, res) => {
   const voteValue = Number(req.params.votevalue);
   const userID = req.session.userID;
 
-  if (!voteValue === 1 || !voteValue === -1) {
+  if (![1, -1].includes(voteValue)) {
     res.status(400).send("Invalid Vote");
   }
+
+  const existingVote = db.articles.get_vote({
+    article: articleID,
+    voter: userID,
+  });
+
+  if (existingVote && existingVote.vote_value === voteValue) {
+    db.articles.remove_vote({ article: articleID, voter: userID });
+  } else {
+    db.articles.set_vote({
+      article: articleID,
+      voter: userID,
+      vote_value: voteValue,
+    });
+  }
+
+  res.redirect(req.get("Referrer") || "/");
 });
 
 module.exports = router;

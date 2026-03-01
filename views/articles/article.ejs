@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= article.title %></title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
@@ -40,7 +41,37 @@
     }
     %>
 
-    <h1><%= article.title %></h1>
+    <h1>
+        <table>
+                    <tr>
+                        <td><%= (article.upvotes || 0) - (article.downvotes || 0) %></td>
+                        <td>
+                            <% if (user) { %>
+                            <form method="post" action="/articles/vote/<%= article.id %>/1">
+                                <button type="submit"<% if (article.current_vote.vote_value === 1) { %>
+                                    class="green"
+                                <% } %>>↑</button></form>
+                            <% } %>
+                        </td>
+                        <td>
+                            <a><%= article.title %></a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td>
+                            <% if (user) { %>
+                            <form method="post" action="/articles/vote/<%= article.id %>/-1" >
+                                <button type="submit" <% if (article.current_vote.vote_value === -1) { %>
+                                    class="red"
+                                <% } %>>↓</button></form>
+                            <% } %>
+                        </td>
+                        <td></td>
+                    </tr>
+                </table>
+    </h1>
 
     <% if (!article.isImage) { %>
         <a href="<%= link %>"><%= article.link %></a>
