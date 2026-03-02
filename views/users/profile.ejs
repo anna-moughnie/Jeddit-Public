@@ -17,6 +17,19 @@
         <form action="/users/logout" method="post"><button type="submit">Logout</button></form>
     <% } %>
 
+    <form action="/users/profile/<%= userObj.username %>" method="get">
+        <label for="ordering">Order By:</label>
+
+        <select name="ordering" id="ordering">
+            <option selected value="top">Top</option>
+            <option value="ragebait">Ragebait</option>
+            <option value="new">New</option>
+            <option value="old">Old</option>
+        </select>
+
+        <button type="submit">Reorder!</button>
+    </form>
+
     <h1>Aricles and Comments by <%= userObj.username %></h1>
 
     <h2>Articles</h2>

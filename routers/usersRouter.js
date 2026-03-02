@@ -63,9 +63,22 @@ router.post("/logout", (req, res) => {
 });
 
 router.get("/profile/:id", (req, res) => {
-  const user = db.users.get_byId(req.params.id, {
+  const ordering = req.query.ordering;
+
+  const sorters = {
+    top: (a, b) => b.upvotes - b.downvotes - (a.upvotes - a.downvotes),
+
+    ragebait: (a, b) => b.upvotes + b.downvotes - (a.upvotes + a.downvotes),
+
+    new: (a, b) => b.ts - a.ts,
+
+    old: (a, b) => a.ts - b.ts,
+  };
+
+  const user = db.users.get_byUsername(req.params.id, {
     withArticles: true,
     withComments: true,
+    order_by: sorters[ordering],
   });
 
   if (!user) {

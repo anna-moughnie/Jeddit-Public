@@ -20,7 +20,7 @@ router.get("/show/:id", (req, res) => {
   const sorters = {
     top: (a, b) => b.upvotes - b.downvotes - (a.upvotes - a.downvotes),
 
-    ragebait: (a, b) => b.downvotes - a.downvotes,
+    ragebait: (a, b) => b.upvotes + b.downvotes - (a.upvotes + a.downvotes),
 
     new: (a, b) => b.ts - a.ts,
 
